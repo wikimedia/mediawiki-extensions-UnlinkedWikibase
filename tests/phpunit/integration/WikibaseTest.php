@@ -7,6 +7,7 @@ use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWikiIntegrationTestCase;
 use MockHttpTrait;
 use Wikimedia\ObjectCache\BagOStuff;
+use Wikimedia\ObjectCache\HashBagOStuff;
 use Wikimedia\ObjectCache\WANObjectCache;
 
 /**
@@ -31,7 +32,7 @@ class WikibaseTest extends MediaWikiIntegrationTestCase {
 		$wikibase = new Wikibase(
 			$services->getMainConfig(),
 			$services->getHttpRequestFactory(),
-			$services->getWANObjectCache(),
+			$services->getMainWANObjectCache(),
 			$services->getContentLanguage(),
 			$services->getLanguageFallback(),
 			$jobQueueGroup,
@@ -71,19 +72,18 @@ class WikibaseTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
-	 * Make a cache object with a faked QoS.
+	 * Make an (in-process) cache object with a faked QoS.
 	 *
 	 * @param int $qos
 	 *
 	 * @return WANObjectCache
 	 */
 	private function makeCache( int $qos ): WANObjectCache {
-		$cache = $this->getServiceContainer()->getWANObjectCache();
-		return new class( $cache, $qos ) extends WANObjectCache {
+		return new class( $qos ) extends WANObjectCache {
 			private int $qos;
 
-			public function __construct( WANObjectCache $cache, int $qos ) {
-				parent::__construct( [ 'cache' => $cache ] );
+			public function __construct( int $qos ) {
+				parent::__construct( [ 'cache' => new HashBagOStuff() ] );
 				$this->qos = $qos;
 			}
 
