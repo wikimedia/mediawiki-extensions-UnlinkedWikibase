@@ -15,9 +15,6 @@ use Wikimedia\ObjectCache\WANObjectCache;
 
 class Wikibase {
 
-	/** @var bool[][] Record used entity IDs, grouped by page. */
-	private array $entityIds = [];
-
 	/** @var string[] */
 	private $propIds;
 
@@ -64,15 +61,10 @@ class Wikibase {
 	 */
 	public function getEntity( Parser $parser, string $id ): ?array {
 		$entity = $this->getEntityData( $id );
-		// Add this ID to the list of in-use entities.
-		if ( !isset( $this->entityIds[ $parser->getPage()->getDBkey() ] ) ) {
-			$this->entityIds[ $parser->getPage()->getDBkey() ] = [];
-		}
-		$this->entityIds[ $parser->getPage()->getDBkey() ][ $id ] = true;
-		$parser->getOutput()->setPageProperty(
-			Hooks::PAGE_PROP_ENTITIES_USED_PREFIX . count( $this->entityIds[ $parser->getPage()->getDBkey() ] ),
-			$id
-		);
+		// Add this ID to the list of in-use entities. There is one property per entity, named after it, so
+		// that the result is the same however the parser output is split up and merged again (e.g. Parsoid
+		// parses each transclusion separately).
+		$parser->getOutput()->setPageProperty( Hooks::PAGE_PROP_ENTITIES_USED_PREFIX . $id, $id );
 		return $entity;
 	}
 

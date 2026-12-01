@@ -2,8 +2,11 @@
 
 namespace MediaWiki\Extension\UnlinkedWikibase\Tests;
 
+use MediaWiki\Extension\UnlinkedWikibase\Hooks;
 use MediaWiki\Extension\UnlinkedWikibase\Wikibase;
 use MediaWiki\JobQueue\JobQueueGroup;
+use MediaWiki\Parser\ParserOptions;
+use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
 use MockHttpTrait;
 use Wikimedia\ObjectCache\BagOStuff;
@@ -69,6 +72,53 @@ class WikibaseTest extends MediaWikiIntegrationTestCase {
 
 		// No data was returned.
 		$this->assertSame( [], $data );
+	}
+
+	public function testEntityUsageIsRecordedPerEntity(): void {
+		$jobs = [];
+		$wikibase = $this->makeWikibase( $jobs );
+		$page = Title::makeTitle( NS_MAIN, 'Parsed_twice' );
+		$outputs = [];
+		// The same service parses the same page twice (as in a job runner), using the entities in a different order.
+		foreach ( [ [ 'Q1', 'Q2' ], [ 'Q2', 'Q1', 'Q2', 'Q3' ] ] as $ids ) {
+			$parser = $this->getServiceContainer()->getParserFactory()->create();
+			$parser->startExternalParse( $page, ParserOptions::newFromAnon(), $parser::OT_HTML );
+			foreach ( $ids as $id ) {
+				$wikibase->getEntity( $parser, $id );
+			}
+			$outputs[] = $parser->getOutput()->getPageProperties();
+		}
+		$prefix = Hooks::PAGE_PROP_ENTITIES_USED_PREFIX;
+		$this->assertSame( [ $prefix . 'Q1' => 'Q1', $prefix . 'Q2' => 'Q2' ], $outputs[0] );
+		$this->assertEqualsCanonicalizing(
+			[ $prefix . 'Q1' => 'Q1', $prefix . 'Q2' => 'Q2', $prefix . 'Q3' => 'Q3' ],
+			$outputs[1]
+		);
+	}
+
+	/**
+	 * Make a Wikibase service with a durable cache that records pushed jobs.
+	 */
+	private function makeWikibase( array &$jobs ): Wikibase {
+		$jobQueueGroup = $this->createMock( JobQueueGroup::class );
+		$record = static function ( $j ) use ( &$jobs ) {
+			foreach ( is_array( $j ) ? $j : [ $j ] as $job ) {
+				$jobs[] = $job;
+			}
+		};
+		$jobQueueGroup->method( 'lazyPush' )->willReturnCallback( $record );
+		$jobQueueGroup->method( 'push' )->willReturnCallback( $record );
+		$this->installMockHttp( [] );
+		$services = $this->getServiceContainer();
+		return new Wikibase(
+			$services->getMainConfig(),
+			$services->getHttpRequestFactory(),
+			$this->makeCache( BagOStuff::QOS_DURABILITY_RDBMS ),
+			$services->getContentLanguage(),
+			$services->getLanguageFallback(),
+			$jobQueueGroup,
+			true
+		);
 	}
 
 	/**
