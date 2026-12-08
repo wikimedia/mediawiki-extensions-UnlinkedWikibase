@@ -85,11 +85,11 @@ class UnlinkedWikibaseLuaLibrary extends LibraryBase {
 	}
 
 	/**
-	 * @param string $id A Wikibase item ID.
+	 * @param string $id A Wikibase entity ID.
 	 * @return array{0:?mixed}
 	 */
-	public function getEntity( $id ): array {
-		if ( !preg_match( '/[QPL][0-9]+/', $id ) ) {
+	public function getEntity( string $id ): array {
+		if ( !preg_match( '/^[QPL][1-9]\d*\z/', $id ) ) {
 			return [ null ];
 		}
 		$entity = $this->wikibase->getEntity( $this->getParser(), $id );

@@ -42,10 +42,12 @@ end
 
 -- --
 -- Get data from a Wikibase site and return it as an entity object.
--- @param string id Wikibase entity ID, starting with 'Q'.
+-- @param string id Wikibase entity ID, starting with 'Q', 'P', or 'L'.
 -- @return table Entity object with methods, or nil if not found.
 -- --
 function UnlinkedWikibase.getEntity( id )
+	checkTypeMulti( 'getEntity', 1, id, { 'string' } )
+
 	local data = php.getEntity( id )
 
 	if data == nil then
@@ -111,7 +113,7 @@ end
 --
 -- @param {string} [id]
 function UnlinkedWikibase.getLabelWithLang( id )
-	checkTypeMulti( 'getLabel', 1, id, { 'string', 'nil' } )
+	checkTypeMulti( 'getLabelWithLang', 1, id, { 'string', 'nil' } )
 	return php.getLabel( id )
 end
 
