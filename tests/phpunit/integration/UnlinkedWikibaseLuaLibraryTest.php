@@ -7,7 +7,7 @@ use MediaWiki\Extension\UnlinkedWikibase\UnlinkedWikibaseLuaLibrary;
 use MediaWikiIntegrationTestCase;
 
 /**
- * @covers MediaWiki\Extension\UnlinkedWikibase\UnlinkedWikibaseLuaLibrary
+ * @covers \MediaWiki\Extension\UnlinkedWikibase\UnlinkedWikibaseLuaLibrary
  */
 class UnlinkedWikibaseLuaLibraryTest extends MediaWikiIntegrationTestCase {
 
@@ -26,11 +26,11 @@ class UnlinkedWikibaseLuaLibraryTest extends MediaWikiIntegrationTestCase {
 				[ 0 => 'a', 1 => 'b' ],
 				[ 1 => 'a', 2 => 'b' ],
 			],
-			'not 0 indexed' => [
+			'not 0 indexed 1' => [
 				[ 'c' => [ 1 => 'd' ], 1 => 'b' ],
 				[ 'c' => [ 1 => 'd' ], 1 => 'b' ],
 			],
-			'not 0 indexed' => [
+			'not 0 indexed 2' => [
 				[ 'c' => [ 'd' => 'e', 0 => 'f' ], 1 => 'b' ],
 				[ 'c' => [ 'd' => 'e', 1 => 'f' ], 1 => 'b' ],
 			],
