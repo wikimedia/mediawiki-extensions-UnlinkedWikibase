@@ -1,0 +1,14 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"unlinkedwikibase-error-label": "UnlinkedWikibase خرابی:",
+	"unlinkedwikibase-error-missing-id": "'id' پیرامیٹر لازمی ݙیوݨا پوسے۔",
+	"unlinkedwikibase-error-invalid-id": "ID '$1' 'Q' اڳوں لڳے عدد دی لوڑی شکل وچ کائنی۔",
+	"unlinkedwikibase-error-property-name-not-found": "خاصیت '$1' کائنی لبھی۔",
+	"unlinkedwikibase-sidebar-link": "Wikibase ہستی",
+	"unlinkedwikibase-infoaction-label": "Wikibase ہستی ID",
+	"unlinkedwikibase-infoaction-other-usage": "($1 {{PLURAL:$1|ورقے|ورقیاں}} تے ورتیا ڳیا)"
+}
