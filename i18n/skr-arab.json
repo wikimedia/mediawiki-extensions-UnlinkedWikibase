@@ -1,0 +1,19 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"unlinkedwikibase-desc": "انہاں وکیاں توں Wikibase ہستی ڈیٹا تائیں رسائی جیڑھے Wikibase سائٹ نال جڑے کائنی۔",
+	"unlinkedwikibase-error-label": "UnlinkedWikibase خرابی:",
+	"unlinkedwikibase-error-missing-id": "'id' پیرامیٹر لازمی ݙیوݨا پوسے۔",
+	"unlinkedwikibase-error-missing-property": "خاصیت پیرامیٹر لازمی ہے۔",
+	"unlinkedwikibase-error-statements-entity-not-set": "ایں ورقے کیتے کوئی ہستی مقرر کائنی۔ {{#unlinkedwikibase:id=Q...}} ورتو یا |from=Q... پیرامیٹر ݙیو۔",
+	"unlinkedwikibase-error-invalid-id": "ID '$1' 'Q' اڳوں لڳے عدد دی لوڑی شکل وچ کائنی۔",
+	"unlinkedwikibase-error-property-name-not-found": "خاصیت '$1' کائنی لبھی۔",
+	"unlinkedwikibase-sidebar-link": "Wikibase ہستی",
+	"unlinkedwikibase-infoaction-label": "Wikibase ہستی ID",
+	"unlinkedwikibase-infoaction-other-usage": "($1 {{PLURAL:$1|ورقے|ورقیاں}} تے ورتیا ڳیا)",
+	"unlinkedwikibase-special-jobqueue-size": "UnlinkedWikibase کم قطار سائز: $1",
+	"unlinkedwikibase-special-no-jobs": "[[mw:Object cache#WAN_cache|سائٹ کیش]] ڈیٹا گھنݨ کیتے کم قطار ورتݨ کیتے ترتیب کائنی ݙتی ڳئی، ایں کیتے UnlinkedWikibase ورتݨ آلے ورقے ہولے لوڈ تھی سڳدن۔"
+}
